@@ -105,6 +105,88 @@ document.querySelectorAll("[data-prompt]").forEach((button) => {
   });
 });
 
+const chatForm = document.querySelector("#chat-form");
+const chatInput = document.querySelector("#chat-input");
+const chatLanguage = document.querySelector("#chat-language");
+const chatMessagesElement = document.querySelector("#chat-messages");
+const chatError = document.querySelector("#chat-error");
+const chatSubmit = chatForm?.querySelector('button[type="submit"]');
+const chatHistory = [];
+const chatCopy = {
+  en: {
+    welcome: "Hi! Tell me what's going on with your device or online account, and we'll find a safe next step.",
+    placeholder: "Describe your tech problem...",
+    error: "Sorry, I couldn't get a response right now. Please try again shortly.",
+  },
+  hi: {
+    welcome: "नमस्ते! अपने डिवाइस या ऑनलाइन खाते की समस्या बताइए। हम अगला सुरक्षित कदम ढूँढेंगे।",
+    placeholder: "अपनी तकनीकी समस्या बताइए...",
+    error: "अभी जवाब नहीं मिल सका। कृपया थोड़ी देर बाद फिर कोशिश करें।",
+  },
+  pa: {
+    welcome: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਆਪਣੇ ਡਿਵਾਈਸ ਜਾਂ ਔਨਲਾਈਨ ਖਾਤੇ ਦੀ ਸਮੱਸਿਆ ਦੱਸੋ। ਅਸੀਂ ਸੁਰੱਖਿਅਤ ਅਗਲਾ ਕਦਮ ਲੱਭਾਂਗੇ।",
+    placeholder: "ਆਪਣੀ ਤਕਨੀਕੀ ਸਮੱਸਿਆ ਦੱਸੋ...",
+    error: "ਇਸ ਵੇਲੇ ਜਵਾਬ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  },
+};
+
+function addChatMessage(role, content) {
+  if (!chatMessagesElement) return;
+  const message = document.createElement("p");
+  message.className = `chat-message ${role === "user" ? "user-message" : "assistant-message"}`;
+  message.textContent = content;
+  chatMessagesElement.append(message);
+  chatMessagesElement.scrollTop = chatMessagesElement.scrollHeight;
+}
+
+chatLanguage?.addEventListener("change", () => {
+  const copy = chatCopy[chatLanguage.value] ?? chatCopy.en;
+  if (chatInput) chatInput.placeholder = copy.placeholder;
+  if (chatHistory.length === 0) {
+    const welcome = chatMessagesElement?.querySelector("[data-chat-welcome]");
+    if (welcome) welcome.textContent = copy.welcome;
+  }
+});
+
+chatForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = chatInput?.value.trim();
+  if (!message || !chatInput || !chatSubmit) return;
+
+  chatError?.setAttribute("hidden", "");
+  chatHistory.push({ role: "user", content: message });
+  addChatMessage("user", message);
+  chatInput.value = "";
+  chatInput.disabled = true;
+  chatSubmit.disabled = true;
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        language: chatLanguage?.value ?? "en",
+        messages: chatHistory.slice(-8),
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || typeof data.reply !== "string" || !data.reply.trim()) {
+      throw new Error("The chat service returned an error.");
+    }
+    chatHistory.push({ role: "assistant", content: data.reply });
+    addChatMessage("assistant", data.reply);
+  } catch {
+    if (chatError) {
+      chatError.textContent = (chatCopy[chatLanguage?.value] ?? chatCopy.en).error;
+      chatError.hidden = false;
+    }
+  } finally {
+    chatInput.disabled = false;
+    chatSubmit.disabled = false;
+    chatInput.focus();
+  }
+});
+
 const checklist = document.querySelector("#checklist");
 const progressCount = document.querySelector("#progress-count");
 const progressBar = document.querySelector("#progress-bar");
