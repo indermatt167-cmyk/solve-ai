@@ -1,10 +1,11 @@
 # Solve AI
 
-A mobile-first, privacy-first static tech-help guide. It brings simple problem triage, official device-recovery resources, cyber-safety links, and a lightweight security checklist into one accessible page.
+A mobile-first tech-help guide with local problem triage, a multilingual AI chat, official device-recovery resources, cyber-safety links, and a lightweight security checklist.
 
 ## Features
 
-- **Problem solver:** local keyword matching suggests a safe next step. It is not connected to an AI service, and questions are not transmitted or stored.
+- **Problem solver:** local keyword matching suggests a safe next step without transmitting or storing the question.
+- **AI chat:** a Netlify Function securely calls the OpenAI Responses API and supports English, Hindi, and Punjabi. The API key stays on the server.
 - **iPhone and Android recovery:** direct links to Apple Support and Google Android Help. Solve AI is independent and is not affiliated with either company.
 - **Cyber Safety Center:** resources from the FTC, CISA, and Google.
 - **Privacy checklist:** an interactive progress indicator that lasts only for the current page view.
@@ -12,12 +13,16 @@ A mobile-first, privacy-first static tech-help guide. It brings simple problem t
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this directory with any static HTTP server. The site has no package manager dependencies and needs no build step.
+The local problem solver and other static features work by opening `index.html` or serving this directory with any static HTTP server. To test the AI chat locally, install the Netlify CLI and run `netlify dev` after configuring the environment variables below.
 
 ## Deploy to Netlify
 
-Connect the repository to Netlify and use the included `netlify.toml`. The publish directory is the repository root; no build command is required. You can also deploy the root directory using Netlify Drop.
+Connect the repository to Netlify and use the included `netlify.toml`. The publish directory is the repository root and the function is in `netlify/functions/chat.js`. No build command is required. Set `OPENAI_API_KEY` in the Netlify site's environment variables; optionally set `OPENAI_MODEL` to choose another supported model (defaults to `gpt-4o-mini`). Never put the key in browser code or commit it to the repository. The chat sends messages to OpenAI to generate responses; the API request disables response storage, but do not share sensitive information.
 
 ## Privacy and limitations
 
-All app interactions run in the browser. The problem solver uses a small set of transparent keyword rules rather than a hosted AI model. It is general information, not a substitute for official support or professional advice. Do not enter passwords, verification codes, or other sensitive information. External support links are provided for convenience; always verify the domain before sharing account details.
+The local problem solver and privacy checklist run in the browser. AI chat messages are sent through the Netlify Function to OpenAI and are not stored by this app. The assistant provides general information, not a substitute for official support or professional advice. Do not enter passwords, verification codes, or other sensitive information. External support links are provided for convenience; always verify the domain before sharing account details.
+
+## Tests
+
+Run the Netlify Function tests with `node --test test/chat.test.js`. The project has no runtime package dependencies.

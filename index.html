@@ -22,6 +22,7 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#solver">AI solver</a>
+        <a href="#chat">AI chat</a>
         <a href="#recovery">Device recovery</a>
         <a href="#safety">Cyber safety</a>
         <a href="#privacy">Privacy</a>
@@ -36,7 +37,7 @@
           <h1>Stuck with tech?<br><span>Start here.</span></h1>
           <p class="hero-description">Get clear next steps for your devices and digital life. No jargon, no judgment—just a good place to begin.</p>
           <a class="button button-dark" href="#solver">Describe your problem <span aria-hidden="true">↓</span></a>
-          <div class="trust-note"><span aria-hidden="true">✦</span> Your question stays in this browser.</div>
+          <div class="trust-note"><span aria-hidden="true">✦</span> The local solver keeps your question in this browser.</div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="orbit orbit-one"></div>
@@ -83,6 +84,34 @@
             <div><p class="result-label">A safe place to start</p><h3 id="result-title"></h3><p id="result-copy"></p><a id="result-link" href="#recovery">Explore the guide <span aria-hidden="true">→</span></a></div>
           </div>
           <p class="solver-disclaimer">This quick guide uses simple on-device matching, not an AI service. It doesn't send or store your question.</p>
+        </div>
+      </section>
+
+      <section class="chat-section section-wrap" id="chat">
+        <div class="section-heading">
+          <p class="eyebrow">ASK SOLVE AI</p>
+          <h2>Let's work through it together.</h2>
+          <p>Describe what's happening and get clear, practical next steps in your preferred language.</p>
+        </div>
+        <div class="chat-card">
+          <div class="chat-toolbar">
+            <label for="chat-language">Response language</label>
+            <select id="chat-language" name="language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select>
+          </div>
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+            <p class="chat-message assistant-message" data-chat-welcome>Hi! Tell me what's going on with your device or online account, and we'll find a safe next step.</p>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <label class="visually-hidden" for="chat-input">Your message</label>
+            <textarea id="chat-input" name="message" rows="2" maxlength="1000" placeholder="Describe your tech problem..." required></textarea>
+            <button class="button button-accent" type="submit">Send <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="chat-hint">Please don't share passwords, verification codes, or private account details. Messages are sent securely to our AI provider to generate a response.</p>
+          <p class="chat-error" id="chat-error" role="alert" hidden></p>
         </div>
       </section>
 
@@ -178,7 +207,7 @@
       <div class="footer-main">
         <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">s</span><span>solve<span class="brand-light">ai</span></span></a>
         <p>Thoughtful guidance for your digital life.</p>
-        <nav aria-label="Footer navigation"><a href="#solver">AI solver</a><a href="#recovery">Recovery</a><a href="#safety">Cyber safety</a><a href="#privacy">Privacy</a></nav>
+        <nav aria-label="Footer navigation"><a href="#solver">AI solver</a><a href="#chat">AI chat</a><a href="#recovery">Recovery</a><a href="#safety">Cyber safety</a><a href="#privacy">Privacy</a></nav>
       </div>
       <div class="footer-bottom"><span>© <span id="current-year"></span> Solve AI</span><span>Independent guidance. Official resources linked where it matters.</span><a href="#home">Back to top ↑</a></div>
     </footer>
